@@ -12,6 +12,7 @@
 
 # testing
 /coverage
+/tests/_out/
 
 # next.js
 /.next/
@@ -31,7 +32,10 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files (can opt-in for committing if needed)
-.env*
+.env.local
+.env.*.local
+# .env.example is committed as a safe template
+!.env.example
 
 # vercel
 .vercel

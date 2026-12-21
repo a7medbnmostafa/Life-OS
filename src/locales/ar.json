@@ -1,9 +1,62 @@
 {
-  "appName": "LifeOS",
-  "welcome": "مرحبًا بك في LifeOS",
-  "settings": "الإعدادات",
-  "darkMode": "الوضع المظلم",
-  "lightMode": "الوضوح الضوئي",
-  "arabic": "العربية",
-  "english": "English"
+  "common": {
+    "appName": "LifeOS",
+    "welcome": "مرحبًا بك في LifeOS",
+    "loading": "جاري التحميل...",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "create": "إنشاء",
+    "search": "بحث",
+    "filter": "تصفية",
+    "close": "إغلاق",
+    "submit": "إرسال",
+    "back": "العودة"
+  },
+  "navigation": {
+    "dashboard": "لوحة المعلومات",
+    "lifeVision": "رؤية الحياة",
+    "goals": "الأهداف",
+    "planning": "التخطيط",
+    "tasks": "المهام",
+    "habits": "العادات",
+    "finance": "المالية",
+    "learning": "التعلم",
+    "career": "الوظيفة",
+    "health": "الصحة",
+    "reviews": "مراجعات وتحليلات",
+    "settings": "الإعدادات"
+  },
+  "actions": {
+    "add": "إضافة",
+    "remove": "إزالة",
+    "update": "تحديث",
+    "create": "إنشاء",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد"
+  },
+  "errors": {
+    "generic": "حدث خطأ غير متوقع.",
+    "network": "خطأ في الشبكة. يرجى التحقق من اتصالك والمحاولة مرة أخرى.",
+    "timeout": "انتهت مهلة الطلب. يرجى المحاولة مرة أخرى.",
+    "notFound": "لم يتم العثور على العنصر المطلوب.",
+    "validation": "فشل التحقق من الصحة. يرجى مراجعة مدخلاتك.",
+    "unauthorized": "غير مصرح لك بتنفيذ هذا الإجراء."
+  },
+  "status": {
+    "idle": "مقيد",
+    "loading": "جارٍ التحميل",
+    "success": "نجح",
+    "error": "خطأ",
+    "empty": "لا توجد عناصر"
+  },
+  "settings": {
+    "darkMode": "الوضع الداكن",
+    "lightMode": "الوضع الفاتح",
+    "systemMode": "النظام",
+    "arabic": "العربية",
+    "english": "الإنجليزية"
+  }
 }

@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "tsc": "tsc --noEmit",
+    "test": "tsc -p tests/tsconfig.test.json && node tests/foundation.cjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

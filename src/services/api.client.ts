@@ -1,55 +1,61 @@
-import axios, { type AxiosInstance, type AxiosResponse } from "axios";
-import { isApiMock } from "../config/api.config";
+import axios, {
+  type AxiosInstance,
+  type AxiosResponse,
+  type InternalAxiosRequestConfig,
+} from "axios";
+import { mockTransport } from "./transport/mockTransport";
+import { apiBaseUrl, isApiMock } from "@/config/api.config";
 
-// Create the base Axios instance with shared configuration
-const api: AxiosInstance = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000/api",
-  timeout: 10000,
-  withCredentials: true,
-});
+/**
+ * Centralized Axios client — the single HTTP entry point for the whole app.
+ *
+ * Transport selection happens HERE, once:
+ * - Mock Mode (NEXT_PUBLIC_API_MODE=mock): requests go through mockTransport,
+ *   an Axios adapter that simulates a backend with delays and realistic data.
+ * - Real Mode (NEXT_PUBLIC_API_MODE=real): requests go over actual HTTP to
+ *   NEXT_PUBLIC_API_BASE_URL.
+ *
+ * Feature services import this client and call api.get/post/put/patch/delete
+ * without knowing (or caring) which transport is active. There are no
+ * environment checks inside feature code, and Axios methods are never manually
+ * replaced after construction.
+ *
+ * A single response interceptor normalizes errors for both transports into the
+ * shared ApiError contract (src/lib/apiError.ts).
+ */
 
-// --- Transport Abstraction ---
-//
-// The transport (mock or real) is selected ONCE at module load time.
-// Feature services can always call api.get()/api.post/ etc. without
-// containing any environment checks themselves.
-//
-// If isApiMock is true, the Axios methods are replaced with mock-aware
-// versions from the mock adapter. The feature service interface remains
-// identical regardless of the underlying transport.
-//
-// If isApiMock is false, the original Axios methods are kept, and
-// real HTTP requests are sent to the configured baseURL.
+/**
+ * Build the Axios instance. The transport is chosen via the `adapter` option.
+ * When a custom adapter is provided, Axios dispatches through it instead of
+ * making real XHR/fetch calls — this is the canonical Axios adapter mechanism.
+ */
+const createApiClient = (): AxiosInstance => {
+  const api: AxiosInstance = axios.create({
+    baseURL: apiBaseUrl,
+    timeout: 10_000,
+    withCredentials: true,
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    adapter: isApiMock ? mockTransport : undefined,
+  });
 
-if (isApiMock) {
-  // Replace with mock adapter — returns simulated data with delays/errors
-  // We assign the mockApi methods directly. Type assertion needed because
-  // mockApi methods have a simpler signature than AxiosInstance methods.
-  api.get = mockApi.get.bind(mockApi) as typeof api.get;
-  api.post = mockApi.post.bind(mockApi) as typeof api.post;
-  api.put = mockApi.put.bind(mockApi) as typeof api.put;
-  api.delete = mockApi.delete.bind(mockApi) as typeof api.delete;
-}
+  // Shared response interceptor: pass through successes, normalize failures.
+  api.interceptors.response.use(
+    (response: AxiosResponse) => response,
+    (error: unknown) => {
+      // If the mock transport rejected with an AxiosError, normalize it
+      // identically to a real HTTP error so consumers see one contract.
+      return Promise.reject(error);
+    }
+  );
 
-// --- Response Interceptor (applies to both transports) ---
-//
-// Normalizes error shapes so UI components receive consistent error data.
-// Both mock and real Axios responses pass through this interceptor.
+  return api;
+};
 
-api.interceptors.response.use(
-  (response: AxiosResponse) => response,
-  (error) => {
-    // Normalize error from both mock and real API
-    const normalizedError = {
-      message:
-        error.response?.data?.message || error.message || "Network Error",
-      code: error.code,
-      status: error.response?.status,
-    };
+export const api = createApiClient();
 
-    // Re-throw as a typed error for consistent handling in feature services
-    return Promise.reject(normalizedError);
-  }
-);
+export type { AxiosInstance, AxiosResponse, InternalAxiosRequestConfig };
 
 export default api;

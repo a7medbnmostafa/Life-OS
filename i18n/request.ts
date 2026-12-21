@@ -1,13 +1,10 @@
 /**
- * next-intl request configuration module.
- * 
- * next-intl looks for this file at the project root:
- *   - ./i18n/request.ts
- *   - ./src/i18n/request.ts
+ * next-intl request configuration module (root entry).
+ *
+ * next-intl/plugin resolves this module (root i18n/request.ts takes
+ * precedence over src/i18n/request.ts) and aliases next-intl/config to it.
+ *
+ * This file re-exports the single source of truth in src/i18n/request.ts so
+ * there is only one place where locales/messages are defined.
  */
-
-// Config matching next-intl.config.ts
-export default {
-  locales: ["en", "ar"],
-  defaultLocale: "en",
-};
+export { default } from "../src/i18n/request";

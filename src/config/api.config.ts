@@ -1,25 +1,36 @@
 /**
  * LifeOS API Configuration
- * 
- * Centralized configuration for API transport selection.
- * Mock vs Real mode is selected once at application initialization
- * via the NEXT_PUBLIC_MOCK_API environment variable.
+ *
+ * Centralized configuration for API transport selection. The transport mode
+ * (Mock vs Real) is selected centrally through NEXT_PUBLIC_API_MODE and read
+ * once via src/lib/env. Feature services never contain environment checks —
+ * they always call the centralized Axios client.
+ *
+ * Environment variables:
+ *   NEXT_PUBLIC_API_MODE        "mock" (default) | "real"
+ *   NEXT_PUBLIC_API_BASE_URL    Base URL for Real Mode, e.g. http://localhost:4000/api
+ *   NEXT_PUBLIC_APP_TIMEZONE    Application time zone, e.g. Africa/Cairo
  */
-
-// Default to mock mode for development unless explicitly set to false
-// In production, this should be set via the environment variable
-export const isApiMock = process.env.NEXT_PUBLIC_MOCK_API !== "false";
+import {
+  apiMode as configuredApiMode,
+  apiBaseUrl as configuredApiBaseUrl,
+  appTimezone as configuredAppTimezone,
+} from "@/lib/env";
 
 /**
- * Base API URL configuration.
- * Adjust for development vs production endpoints.
+ * True when the Mock Transport is active. Default: true (mock mode).
+ * Feature services must not read this flag — the Axios client is pre-configured.
  */
-export const apiBaseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000/api";
+export const isApiMock = configuredApiMode === "mock";
 
 /**
- * Helper to check if mock mode is active.
- * Use this flag to conditionally render UI or adjust behavior,
- * but feature services should not contain repeated checks —
- * instead, the Axios transport should be pre-configured.
+ * Base API URL used by the Axios client in Real Mode.
  */
-export const useMockMode = () => isApiMock;
+export const apiBaseUrl = configuredApiBaseUrl;
+
+/**
+ * Initial application time zone (IANA name).
+ */
+export const appTimezone = configuredAppTimezone;
+
+export type { Env } from "@/lib/env";

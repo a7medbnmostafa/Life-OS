@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Test harness / compiled test fixtures (not product source).
+    "tests/**",
   ]),
 ]);
 

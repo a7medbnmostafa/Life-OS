@@ -1,9 +1,62 @@
 {
-  "appName": "LifeOS",
-  "welcome": "Welcome to LifeOS",
-  "settings": "Settings",
-  "darkMode": "Dark Mode",
-  "lightMode": "Light Mode",
-  "arabic": "Arabic",
-  "english": "English"
+  "common": {
+    "appName": "LifeOS",
+    "welcome": "Welcome to LifeOS",
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "search": "Search",
+    "filter": "Filter",
+    "close": "Close",
+    "submit": "Submit",
+    "back": "Back"
+  },
+  "navigation": {
+    "dashboard": "Dashboard",
+    "lifeVision": "Life Vision",
+    "goals": "Goals",
+    "planning": "Planning",
+    "tasks": "Tasks",
+    "habits": "Habits",
+    "finance": "Finance",
+    "learning": "Learning",
+    "career": "Career",
+    "health": "Health",
+    "reviews": "Reviews & Analytics",
+    "settings": "Settings"
+  },
+  "actions": {
+    "add": "Add",
+    "remove": "Remove",
+    "update": "Update",
+    "create": "Create",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm"
+  },
+  "errors": {
+    "generic": "An unexpected error occurred.",
+    "network": "Network error. Please check your connection and try again.",
+    "timeout": "The request timed out. Please try again.",
+    "notFound": "The requested item could not be found.",
+    "validation": "Validation failed. Please check your input.",
+    "unauthorized": "You are not authorized to perform this action."
+  },
+  "status": {
+    "idle": "Idle",
+    "loading": "Loading",
+    "success": "Success",
+    "error": "Error",
+    "empty": "No items found"
+  },
+  "settings": {
+    "darkMode": "Dark Mode",
+    "lightMode": "Light Mode",
+    "systemMode": "System",
+    "arabic": "Arabic",
+    "english": "English"
+  }
 }
