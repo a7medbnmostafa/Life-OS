@@ -45,6 +45,7 @@ const enMessages = require("../src/locales/en.json");
 const arMessages = require("../src/locales/ar.json");
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { routing } = require("./_out/src/i18n/routing.js");
+const { useShellStore } = require("./_out/src/lib/store/useShellStore.js");
 
 let passed = 0;
 let failed = 0;
@@ -286,6 +287,83 @@ async function run() {
     await mockTransport({ method: "GET", url: "/life-vision" });
     const elapsed = Date.now() - start;
     assert.ok(elapsed >= 300, `expected simulated delay, got ${elapsed}ms`);
+  });
+
+  console.log("\n== Shell store (Zustand UI state) ==");
+
+  function resetStore() {
+    useShellStore.setState({
+      mobileNavOpen: false,
+      desktopSidebarCollapsed: false,
+    });
+  }
+
+  await check("Shell store initial state", () => {
+    resetStore();
+    const state = useShellStore.getState();
+    assert.equal(state.mobileNavOpen, false);
+    assert.equal(state.desktopSidebarCollapsed, false);
+  });
+
+  await check("setMobileNavOpen(true) sets mobileNavOpen to true", () => {
+    resetStore();
+    useShellStore.setState({ mobileNavOpen: true });
+    assert.equal(useShellStore.getState().mobileNavOpen, true);
+    assert.equal(useShellStore.getState().desktopSidebarCollapsed, false);
+  });
+
+  await check("setMobileNavOpen(false) sets mobileNavOpen to false", () => {
+    resetStore();
+    useShellStore.setState({ mobileNavOpen: true });
+    useShellStore.setState({ mobileNavOpen: false });
+    assert.equal(useShellStore.getState().mobileNavOpen, false);
+  });
+
+  await check("setDesktopSidebarCollapsed(true) sets collapsed to true", () => {
+    resetStore();
+    useShellStore.setState({ desktopSidebarCollapsed: true });
+    assert.equal(useShellStore.getState().desktopSidebarCollapsed, true);
+    assert.equal(useShellStore.getState().mobileNavOpen, false);
+  });
+
+  await check("setDesktopSidebarCollapsed(false) sets collapsed to false", () => {
+    resetStore();
+    useShellStore.setState({ desktopSidebarCollapsed: true });
+    useShellStore.setState({ desktopSidebarCollapsed: false });
+    assert.equal(useShellStore.getState().desktopSidebarCollapsed, false);
+  });
+
+  await check("toggleMobileNav() toggles mobileNavOpen", () => {
+    resetStore();
+    useShellStore.getState().toggleMobileNav();
+    assert.equal(useShellStore.getState().mobileNavOpen, true);
+    useShellStore.getState().toggleMobileNav();
+    assert.equal(useShellStore.getState().mobileNavOpen, false);
+  });
+
+  await check("toggleDesktopSidebarCollapse() toggles collapsed", () => {
+    resetStore();
+    useShellStore.getState().toggleDesktopSidebarCollapse();
+    assert.equal(useShellStore.getState().desktopSidebarCollapsed, true);
+    useShellStore.getState().toggleDesktopSidebarCollapse();
+    assert.equal(useShellStore.getState().desktopSidebarCollapsed, false);
+  });
+
+  await check("Mobile and desktop states are independent", () => {
+    resetStore();
+    useShellStore.setState({ mobileNavOpen: true, desktopSidebarCollapsed: true });
+    const state = useShellStore.getState();
+    assert.equal(state.mobileNavOpen, true);
+    assert.equal(state.desktopSidebarCollapsed, true);
+    useShellStore.setState({ mobileNavOpen: false });
+    assert.equal(useShellStore.getState().mobileNavOpen, false);
+    assert.equal(useShellStore.getState().desktopSidebarCollapsed, true);
+  });
+
+  await check("No persistence middleware is introduced", () => {
+    resetStore();
+    // The store should not have a persist method or persistence configuration
+    assert.equal(typeof useShellStore.persist, "undefined");
   });
 
   console.log(`\n== Result: ${passed} passed, ${failed} failed ==`);

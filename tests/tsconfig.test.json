@@ -19,7 +19,8 @@
     "../src/shared/types/lifeVision.ts",
     "../src/mock/lifeVision.ts",
     "../src/services/transport/mockTransport.ts",
-    "../src/i18n/routing.ts"
+    "../src/i18n/routing.ts",
+    "../src/lib/store/useShellStore.ts"
   ],
   "exclude": ["node_modules", "_out"]
 }
